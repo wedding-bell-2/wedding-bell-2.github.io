@@ -89,6 +89,9 @@ button { font: inherit; }
 .topbar nav a span, .footer a span { margin-inline-start: .2em; color: var(--accent); }
 
 .hero.page-width {
+  --couple-padding: clamp(.75rem, 3vw, 1.75rem);
+  --couple-name-size: min(clamp(1.95rem, 5.8vw, 3.2rem), calc((50cqi - 1px) * .135));
+  container-type: inline-size;
   --paper: #fffdf6;
   --accent: #912e40;
   --accent-dark: #701f30;
@@ -140,7 +143,8 @@ button { font: inherit; }
 
 .host-names {
   margin: 0;
-  font: 400 clamp(1.65rem, 4vw, 2.35rem)/1.13 var(--serif);
+  font: 400 clamp(1.55rem, 3.8vw, 2.2rem)/1.13 var(--serif);
+  font-size: min(clamp(1.55rem, 3.8vw, 2.2rem), calc(var(--couple-name-size) * .84));
   text-wrap: balance;
 }
 
@@ -158,20 +162,20 @@ button { font: inherit; }
   border-block: 1px solid var(--line);
 }
 
-.couple { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
+.couple { padding-inline: var(--couple-padding); }
 .couple + .couple { border-inline-start: 1px solid var(--line); }
 
 .couple-name {
-  margin: 0;
-  font: 400 clamp(1.8rem, 5.4vw, 3rem)/1.02 var(--serif);
-  letter-spacing: -.023em;
+  margin: 0 calc(-1 * var(--couple-padding));
+  font: 400 clamp(.95rem, 4.7vw, 3.2rem)/1.02 var(--serif);
+  font-size: var(--couple-name-size);
+  letter-spacing: -.05em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
 .groom-name {
   display: block;
-  font-size: clamp(1.55rem, 4.1vw, 2.65rem);
   white-space: nowrap;
   overflow-wrap: normal;
 }
@@ -371,9 +375,7 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 560px) {
-  .couple { padding-inline: .35rem; }
-
-  .groom-name { font-size: clamp(.72rem, 4vw, 1.4rem); }
+  .hero.page-width { --couple-padding: .35rem; }
   .couple .parents, .couple .hometown { font-size: .8rem; }
 }
 
